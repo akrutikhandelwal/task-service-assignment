@@ -1,0 +1,17 @@
+target/
+.idea/
+*.iml
+.DS_Store
+*.log
+
+# Environment variables - contains sensitive credentials
+.env
+.env.local
+docker-compose.override.yml
+
+# IDE specific
+.vscode/
+.eclipse/
+
+# Claude Code artifacts
+.claude/

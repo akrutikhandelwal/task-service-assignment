@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: task-service
+  data:
+    web:
+      pageable:
+        max-page-size: 200  # Defined in ValidationConstants.MAX_PAGE_SIZE
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/taskdb}
+    username: ${SPRING_DATASOURCE_USERNAME:taskuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:taskpass}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000  # 20 seconds - max time to wait for connection from pool
+      validation-timeout: 5000   # 5 seconds - max time to validate connection
+      idle-timeout: 600000       # 10 minutes - max time connection can remain idle
+      max-lifetime: 1800000      # 30 minutes - max lifetime of connection
+      leak-detection-threshold: 60000  # 60 seconds - warn if connection held longer
+      connection-test-query: SELECT 1  # Validate connections on checkout
+  flyway:
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.example.tasks: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
